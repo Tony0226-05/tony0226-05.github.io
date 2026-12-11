@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivangi Jani portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a Project Manager, with a career timeline drawn as a Gantt chart, three case studies in problem, role, approach and result format, a project register table with status badges, skills, certifications, education and contact details. Stone and brick colours with ruled tables, like a project status report. Also known as a PM portfolio, case-study site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE  work: calm, exact, a status report a hiring manager trusts
+   IDEA   a project plan: the career itself drawn as a Gantt chart, the case studies as ruled status sheets
+   PICTURE the career Gantt across the full width of the first screen, with a today line
+   COLOUR stone ground, black ink, white panels, brick accent; night #171513
+   TYPE   Schibsted Grotesk 800 for titles, Schibsted Grotesk for text
+   LAYOUT laptop: name and pitch left, key figures right, Gantt full width beneath; phone: name, Gantt, figures */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#57524b,#a8a198);--pan:light-dark(#ffffff,#221f1c);--line:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#e8603f);--brick-ink:#ffffff;--soft:light-dark(#f3d9d2,#3b211a);--dark:light-dark(#141210,#ece8e2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.top b{font-weight:800;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.top nav a{text-decoration:none;font-weight:600;color:var(--mut);padding:6px 0}
+.top nav a:hover,.top nav a:focus-visible{color:var(--brick)}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.role{font-size:20px;font-weight:600;margin:12px 0 10px}
+.pitch{font-size:17px;max-width:60ch;margin:0 0 20px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.p{background:var(--brick);border-color:var(--brick);color:var(--brick-ink)}
+.btn:hover{border-color:var(--brick)}
+.scroll{overflow-x:auto}
+.now-line{margin:0 0 20px;padding:10px 14px;border-left:4px solid var(--brick);background:var(--pan);font-size:15.5px;max-width:62ch}
+.now-line b{font-weight:700}
+.mt{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.mt li{font-size:13px;font-weight:600;border:1px solid var(--ink);padding:2px 9px}
+.reg{width:100%;border-collapse:collapse;background:var(--pan);border:1px solid var(--line)}
+.reg th{text-align:left;font-size:14px;padding:12px 14px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.reg td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.reg td:first-child{font-weight:700;min-width:12em}
+.reg .grp td{background:var(--bg);font-weight:700;font-size:14px;color:var(--brick);padding:8px 14px}
+.st{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;white-space:nowrap}
+.st.live{background:var(--brick);color:var(--brick-ink)}.st.beta{border:1.5px solid var(--brick);color:var(--brick)}.st.hold{border:1.5px solid var(--mut);color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.figs strong{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mut)}
+.plan{margin-top:clamp(28px,4vw,48px);background:var(--pan);border:1px solid var(--line);padding:18px 18px 10px}
+.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:10px}
+.plan-h h2{font-size:20px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+.g{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);border-top:1px solid var(--ink)}
+.g .lab{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
+.g .lab small{display:block;color:var(--mut);font-size:13px;margin-top:2px;white-space:nowrap}
+.g .trk{position:relative;border-bottom:1px solid var(--line);border-left:1px solid var(--line);min-height:52px}
+.g .ax{position:relative;height:26px;border-left:1px solid var(--line)}
+.g .ax span{position:absolute;top:6px;font-size:13px;color:var(--mut);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+.bar{position:absolute;top:50%;height:20px;transform:translateY(-50%);background:var(--dark)}
+.bar.pm{background:var(--brick)}
+.dia{position:absolute;top:50%;width:16px;height:16px;background:var(--brick);transform:translate(-50%,-50%) rotate(45deg)}
+.now{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--brick);z-index:1}
+.now em{position:absolute;top:-2px;right:6px;font-style:normal;font-size:12px;font-weight:700;color:var(--brick);white-space:nowrap}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:24px}
+.sec-h h2{font-size:clamp(32px,4vw,48px)}
+.sec-h p{margin:0;color:var(--mut);max-width:62ch}
+.case{background:var(--pan);border:1px solid var(--line);margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.case .side{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.case .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--soft);color:var(--brick);padding:3px 10px}
+.case h3{font-size:clamp(24px,2.6vw,32px)}
+.case .sub{margin:0;color:var(--mut);font-size:15px}
+.sheet{width:100%;border-collapse:collapse}
+.sheet th{width:8.5em;text-align:left;vertical-align:top;font-size:14px;font-weight:700;padding:14px 12px 14px 24px;border-bottom:1px solid var(--line)}
+.sheet td{padding:14px 24px 14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.sheet tr:last-child th,.sheet tr:last-child td{border-bottom:0}
+.sheet td p{margin:0 0 8px}.sheet td p:last-child{margin:0}
+.sheet ul{margin:0;padding-left:18px}.sheet li{margin-bottom:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.steps li{border-top:4px solid var(--dark);padding-top:6px;font-size:12.5px;line-height:1.25;color:var(--mut)}
+.steps li b{display:block;color:var(--ink);font-size:15px}
+.steps li:last-child{border-color:var(--brick)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);padding:4px 10px;font-size:13.5px}
+.db{display:grid;gap:10px}
+.db .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.db .tr{position:relative;height:12px;background:var(--bg)}
+.db .tr i{position:absolute;top:0;bottom:0;background:var(--brick)}
+.db .tr i.base{background:var(--mut);opacity:.45}
+.db .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dumb{position:relative;height:48px;margin:6px 4px 0}
+.dumb .ln{position:absolute;top:22px;height:4px;background:var(--brick)}
+.dumb .pt{position:absolute;top:16px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:var(--mut)}
+.dumb .pt.b{background:var(--brick)}
+.dumb .lb{position:absolute;top:-4px;transform:translateX(-50%);font-weight:800;font-size:18px;white-space:nowrap}
+.dumb .sc{position:absolute;top:36px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.panel{background:var(--pan);border:1px solid var(--line);padding:22px}
+.panel h3{font-size:22px;margin-bottom:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list small{display:block;color:var(--mut);font-size:13.5px}
+.xp{display:grid;gap:0;border-top:2px solid var(--ink)}
+.xp article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;padding:20px 0;border-bottom:1px solid var(--line)}
+.xp h3{font-size:22px}
+.xp .when{color:var(--mut);font-size:14px;margin-top:6px}
+.xp p{margin:0}
+.contact{background:var(--brick);color:var(--brick-ink)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{margin:12px 0 0;max-width:52ch}
+.cl{display:grid;gap:10px}
+.cl .it{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:10px}
+.cl .it span{font-size:14px;opacity:.85;display:block}
+.cl .it b{font-size:18px;overflow-wrap:anywhere}
+.cl .btn{border-color:#fff;color:#fff}
+.cl .btn:hover{background:#fff;color:#c8371e}
+footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.hero,.sec-h,.contact .in{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .side{border-right:0;border-bottom:1px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .panel:last-child{grid-column:1/-1}}
+@media(max-width:600px){.reg{border:0;background:none}.reg thead{display:none}.reg tr{display:grid;background:var(--pan);border:1px solid var(--line);margin-bottom:8px;padding:6px 0}.reg .grp{background:none;border:0;margin:14px 0 4px}.reg .grp td{background:none;padding:0}.reg td{border:0;padding:4px 14px}.reg td:empty{display:none}.reg td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:600}.g{grid-template-columns:minmax(0,1fr)}.g .lab{border-bottom:0;padding:10px 0 4px}.g .trk{min-height:34px}.g .axl{display:none}.cols{grid-template-columns:minmax(0,1fr)}.cols .panel:last-child{grid-column:auto}.sheet th,.sheet td{display:block;width:auto;padding:12px 18px 0}.sheet td{padding:4px 18px 14px}.sheet tr{display:block;border-bottom:1px solid var(--line)}.sheet th,.sheet td{border-bottom:0}.case .side{padding:18px}.steps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.xp article{grid-template-columns:minmax(0,1fr)}.plan{padding:14px 14px 8px}}
+@media(prefers-reduced-motion:no-preference){.bar,.dia{animation:grow .8s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><b>Shivangi Jani</b><nav aria-label="Sections"><a href="#work">Case studies</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+
+<section class="band" aria-label="Introduction"><div class="in">
+ <div class="hero">
+  <div>
+   <h1>Shivangi Jani</h1>
+   <p class="role">Project Manager · Agile Scrum Master (ASM®)</p>
+   <p class="pitch">I run Agile delivery for AI, SaaS and enterprise products, from requirements to release, and keep leaders and clients clear on where every project stands. My background in data and analytics means I plan and report with numbers, not guesses.</p>
+   <p class="now-line"><b>Now:</b> open to Project Manager, Scrum Master and PMO roles in Vadodara or other locations, available to join immediately, and improving Follow-up Radar.</p>
+   <div class="cta"><a class="btn p" href="#work">See my case studies</a><a class="btn" id="cv" href="resume.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn" href="https://www.linkedin.com/in/shivangijani">LinkedIn profile</a></div>
+  </div>
+  <div class="figs">
+   <div><strong>6+ yrs</strong><span>in delivery, data and analytics</span></div>
+   <div><strong>2+ yrs</strong><span>as a Project Manager</span></div>
+   <div><strong>15+</strong><span>projects managed at the same time</span></div>
+   <div><strong>3</strong><span>PM and Scrum certifications</span></div>
+  </div>
+ </div>
+ <div class="plan" aria-label="Career timeline">
+  <div class="plan-h"><h2>Career plan, 2020 to today</h2><div class="key"><span><i style="background:var(--brick)"></i>Project management</span><span><i style="background:var(--dark)"></i>Data and analytics</span></div></div>
+  <div class="g" id="gantt"></div>
+ </div>
+</div></section>
+
+<section class="band" id="work" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="sec-h"><h2>Case studies</h2><p>Three pieces of work, each set out the way I write a status report: the problem, my role, what I did and what came of it.</p></div>
+
+ <article class="case">
+  <div class="side">
+   <span class="tag">Own product · 2026</span>
+   <h3>Follow-up Radar: a daily tool for project managers, from idea to version 7</h3>
+   <p class="sub">Product owner and project manager on an AI-assisted build, with an AI coding partner as the developer.</p>
+   <ul class="mt" aria-label="Methods"><li>Product discovery</li><li>Change requests</li><li>Release planning</li><li>QA test cases</li><li>Jira</li></ul>
+   <ol class="steps" id="steps" aria-label="Release history"></ol>
+   <a class="btn p" style="align-self:flex-start" href="https://youtu.be/LSazg9FunRk">Watch the walkthrough</a>
+  </div>
+  <table class="sheet"><tbody>
+   <tr><th scope="row">Problem</th><td>Promises made in meetings, like "I'll send the numbers by Friday", live in scattered notes. Project managers end up chasing people from memory, and items slip.</td></tr>
+   <tr><th scope="row">My role</th><td>I owned the idea, the requirements, the priorities, testing and every release decision.</td></tr>
+   <tr><th scope="row">Approach</th><td><p>I started with a change-request impact simulator that also tracked drift from logged decisions. Once it worked, I judged people would open it too rarely, so I changed course to a tool PMs would use every day.</p><p>I wrote a formal change request with eight items and functional requirements, ran each release on tester feedback, and chose a local AI model so the tool runs at zero cost.</p></td></tr>
+   <tr><th scope="row">Result</th><td><ul><li>Seven releases shipped. It turns meeting notes and Teams or Meet transcripts into follow-ups, user stories, bugs, decisions, risks and dependencies.</li><li>Two-way Jira sync, sign-in with roles and permissions, and an audit log.</li><li>All eight change-request items delivered, with 90 server checks and 30 browser checks passing across 15 QA cases.</li><li>Now in testing with a remote tester. Next on the roadmap: email setup, a real Jira trial and online hosting.</li></ul></td></tr>
+  </tbody></table>
+ </article>
+
+ <article class="case">
+  <div class="side">
+   <span class="tag">Prama Technologies and Finomics · 2024 to now</span>
+   <h3>Running a portfolio of 15+ concurrent projects</h3>
+   <p class="sub">Project Manager across internal products and enterprise client work, with developers, QA, UI/UX designers and business stakeholders.</p>
+   <ul class="mt" aria-label="Methods"><li>Scrum</li><li>RAID logs</li><li>Change control</li><li>UAT</li><li>Dashboards</li><li>Executive reporting</li></ul>
+   <a class="btn" style="align-self:flex-start" href="#projects">See every project</a>
+  </div>
+  <table class="sheet"><tbody>
+   <tr><th scope="row">Problem</th><td>Many products and client engagements moved at once, across AI, SaaS and enterprise platforms. Leadership needed one clear view of progress, people and risk.</td></tr>
+   <tr><th scope="row">My role</th><td>Project Manager for the full cycle: requirements, planning, sprints, UAT, production release and post-release support.</td></tr>
+   <tr><th scope="row">Approach</th><td><p>I run sprint planning, backlog refinement, stand-ups, reviews and retrospectives, and keep RAID logs, change requests, release plans and executive status reports.</p><p>One example: on a partner portal, I defined a role-based access change. It added a new document-owner role, let admins assign roles, and limited each owner's view to the deals of one partner company or one contact.</p></td></tr>
+   <tr><th scope="row">Result</th><td><ul><li>Portfolio dashboards that give leadership live visibility into progress, resource use, project health and team productivity.</li><li>Quality protected through confirmed requirements, structured UAT and detailed defect logs.</li><li>Client names and details stay confidential, and I'm glad to discuss them in an interview.</li></ul></td></tr>
+  </tbody></table>
+ </article>
+
+ <article class="case">
+  <div class="side">
+   <span class="tag">Numerator · 2022 to 2024</span>
+   <h3>Raising client satisfaction from 86% to 97.4% in six months</h3>
+   <p class="sub">Data Analyst running 20+ concurrent data projects for FMCG clients.</p>
+   <ul class="mt" aria-label="Methods"><li>SQL</li><li>ETL</li><li>Automated dashboards</li><li>UAT</li><li>Mentoring</li></ul>
+   <div class="dumb" id="dumb" aria-label="Client satisfaction rose from 86% to 97.4%"></div>
+   <div class="db" id="db" aria-label="Effort and productivity changes"></div>
+  </div>
+  <table class="sheet"><tbody>
+   <tr><th scope="row">Problem</th><td>Twenty-plus data projects for FMCG clients ran at once, and much of the processing and review was done by hand.</td></tr>
+   <tr><th scope="row">My role</th><td>Data Analyst leading ETL work on SQL-based platforms, UAT planning and a team of junior analysts.</td></tr>
+   <tr><th scope="row">Approach</th><td><p>I used SQL and Advanced Excel to tighten delivery, built automated dashboards to replace manual steps, led UAT planning and execution, and mentored 6 junior analysts.</p></td></tr>
+   <tr><th scope="row">Result</th><td><ul><li>Client satisfaction up from 86% to 97.4% in six months.</li><li>Manual processing effort down 40% and data review time down 20%.</li><li>Team productivity up 28%.</li></ul></td></tr>
+  </tbody></table>
+ </article>
+</div></section>
+
+<section class="band" id="projects" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="sec-h"><h2>Project register</h2><p>The major projects I've managed at Prama Technologies and Finomics, described by what they do. Product and client names stay confidential.</p></div>
+ <div class="scroll"><table class="reg"><thead><tr><th>Project</th><th>What it does</th><th>My part</th><th>Status</th></tr></thead><tbody id="regb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="skills" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="sec-h"><h2>Skills and credentials</h2><p>Agile delivery and governance first, backed by the data tools I used for years as an analyst.</p></div>
+ <div class="cols">
+  <div class="panel"><h3>How I manage</h3><ul class="list">
+   <li>Scrum ceremonies and backlog refinement</li><li>Stakeholder management and executive reporting</li><li>Risk, RAID logs and dependency tracking</li><li>Change requests and scope control</li><li>Requirements and user stories with acceptance criteria</li><li>UAT, release planning and defect management</li></ul></div>
+  <div class="panel"><h3>Tools</h3><ul class="list">
+   <li>Jira, including Jira automation<small>Also Confluence and Azure DevOps</small></li><li>SQL and Advanced Excel</li><li>Power BI and Tableau</li><li>Microsoft Office and Google Workspace</li><li>Postman for API testing<small>Currently learning</small></li><li>AI-assisted product building</li></ul></div>
+  <div class="panel"><h3>Certifications and education</h3><ul class="list">
+   <li>Google Project Management Certificate</li><li>Agile Scrum Master (ASM®)</li><li>Scrum Fundamentals Certified (SFC)</li><li>Automate Tasks and Processes with Jira<small>Also: Get Started with Tableau</small></li><li>MBA in Finance<small>ITM Universe, Vadodara, 2020 · CGPA 8.44</small></li><li>B.Sc. in Mathematics<small>The Maharaja Sayajirao University of Baroda, 2017</small></li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="experience" style="border-top:1px solid var(--line)"><div class="in">
+ <div class="sec-h"><h2>Experience</h2><p>Each role added a layer: data accuracy first, then client delivery, then running whole projects.</p></div>
+ <div class="xp">
+  <article><div><h3>Project Manager</h3><div class="when">Prama Technologies, Aug 2024 to Apr 2025 · Finomics (sister company), Apr 2025 to now</div></div><p>Manage 15+ concurrent internal products and enterprise client engagements end to end, with Agile delivery, governance reporting and leadership dashboards.</p></article>
+  <article><div><h3>Data Analyst</h3><div class="when">Numerator, Jan 2022 to Jul 2024</div></div><p>Ran 20+ concurrent data projects for FMCG clients, led ETL and UAT, and mentored 6 junior analysts. Results are in the case study above.</p></article>
+  <article><div><h3>Data Processing Specialist</h3><div class="when">NielsenIQ, Mar 2020 to Dec 2021</div></div><p>Led omnichannel projects with Agile methods across 45+ databases for 3 enterprise clients. Improved productivity by 20% and data accuracy by 15%, cut errors by 30%, saved 2.1 FTEs a year through automated scheduling, and sent weekly status reports to global stakeholders.</p></article>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+ <div><h2>Let's talk about your next project</h2><p>I'm based in Vadodara, Gujarat, and open to Project Manager, Scrum Master and PMO roles there or in other locations, on-site, hybrid or remote.</p></div>
+ <div class="cl">
+  <div class="it"><div><span>Email</span><b id="mail">shivangii154@gmail.com</b></div><button class="btn" type="button" id="copy">Copy email</button></div>
+  <div class="it"><div><span>LinkedIn</span><b>linkedin.com/in/shivangijani</b></div><a class="btn" href="https://www.linkedin.com/in/shivangijani">Open profile</a></div>
+ </div>
+</div></section>
+<footer><div class="in">Shivangi Jani · Project Manager · Vadodara, India</div></footer>
+
+<script>
+{
+const Y0=2020,Y1=2027.2,NOW=2026+11/12;
+const pos=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+const ym=(y,m)=>y+(m-1)/12;
+const rows=[
+ {l:'Data Processing Specialist',d:'NielsenIQ · Mar 2020 to Dec 2021',s:ym(2020,3),e:ym(2022,1),pm:0},
+ {l:'Data Analyst',d:'Numerator · Jan 2022 to Jul 2024',s:ym(2022,1),e:ym(2024,8),pm:0},
+ {l:'Project Manager',d:'Prama Technologies · Aug 2024 to Apr 2025',s:ym(2024,8),e:ym(2025,4),pm:1},
+ {l:'Project Manager',d:'Finomics · Apr 2025 to now',s:ym(2025,4),e:NOW,pm:1},
+ {l:'Built Follow-up Radar',d:'Own product · Oct 2026',m:ym(2026,10)}
+];
+const ticks=[2020,2021,2022,2023,2024,2025,2026,2027].map(y=>`<i class="tick" style="left:${pos(y)}"></i>`).join('');
+let h='<div class="axl"></div><div class="ax">'+[2020,2021,2022,2023,2024,2025,2026,2027].map(y=>`<span style="left:${pos(y)}">${y}</span>`).join('')+'</div>';
+rows.forEach((r,i)=>{
+ const mark=r.m?`<i class="dia" style="left:${pos(r.m)}" title="${r.d}"></i>`:`<i class="bar${r.pm?' pm':''}" style="left:${pos(r.s)};width:calc(${pos(r.e)} - ${pos(r.s)})"></i>`;
+ const now=i===0?`<i class="now" style="left:${pos(NOW)}"><em>Today</em></i>`:`<i class="now" style="left:${pos(NOW)}"></i>`;
+ h+=`<div class="lab">${r.l}<small>${r.d}</small></div><div class="trk">${ticks}${now}${mark}</div>`;
+});
+document.getElementById('gantt').innerHTML=h;
+
+const steps=[['v1','Follow-up tracker'],['v2','Capture from notes'],['v3','Ready-made user stories'],['v4','Home tiles and minutes'],['v5','Live with sign-in'],['v6','Jira sync, risks'],['v7','Roles, admin, themes']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('');
+
+const lo=80,hi=100,p=v=>((v-lo)/(hi-lo)*100)+'%';
+document.getElementById('dumb').innerHTML=`<i class="ln" style="left:${p(86)};width:calc(${p(97.4)} - ${p(86)})"></i><i class="pt" style="left:${p(86)}"></i><i class="pt b" style="left:${p(97.4)}"></i><span class="lb" style="left:${p(86)}">86%</span><span class="lb" style="left:${p(97.4)}">97.4%</span><span class="sc" style="left:0;transform:none">Client satisfaction, before and after six months</span>`;
+
+const db=[['Manual effort',40,'−40%'],['Review time',20,'−20%'],['Productivity',28,'+28%']];
+document.getElementById('db').innerHTML=db.map(d=>`<div class="row"><span>${d[0]}</span><span class="tr"><i style="left:0;width:${d[1]*2}%"></i></span><span class="v">${d[2]}</span></div>`).join('');
+
+const reg=[
+ ['Internal products'],
+ ['Finomics company website','The company website, with its content and onboarding documentation','Planning, content and delivery',''],
+ ['Partner deal registration portal','Partners register deals, with access set by role, company and contact','End-to-end testing, bug reporting, access requirements','live'],
+ ['AI chat and recommendation engine','AI chat that suggests products based on the user\'s location','Delivery through development and production release','live'],
+ ['Project management platform','Central workspace for projects, with role-based access, admin approval and links to two in-house AI products','Requirements, sprints, UAT, release',''],
+ ['Company website rebuild','Redesign and move from WordPress to React','Planning and delivery',''],
+ ['Enterprise client work'],
+ ['AI communication platform','Call analytics and AI pre-qualification, with separate portals for HR, hospitality, gaming and mortgage teams','Planning, sprint delivery, stakeholder updates',''],
+ ['Secure AI chatbot','Private AI assistant on Kubernetes with a production-ready React screen','Delivery coordination','']
+];
+const lab={live:'Live'};
+document.getElementById('regb').innerHTML=reg.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td data-l="What it does">${r[1]}</td><td data-l="My part">${r[2]}</td><td data-l="Status">${r[3]?`<span class="st ${r[3]}">${lab[r[3]]}</span>`:''}</td></tr>`).join('');
+
+const cv=document.getElementById('cv');
+fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(!r.ok)cv.hidden=true}).catch(()=>{cv.hidden=true});
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+ const t=document.getElementById('mail').textContent;
+ try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press copy'}
+ setTimeout(()=>btn.textContent='Copy email',2200);
+});
+}
+</script>
+</body>
+</html>
