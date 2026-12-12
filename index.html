@@ -1,304 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shivangi Jani portfolio</title>
-<meta name="claude:search" content="A one-page portfolio website for a Project Manager, with a career timeline drawn as a Gantt chart, three case studies in problem, role, approach and result format, a project register table with status badges, skills, certifications, education and contact details. Stone and brick colours with ruled tables, like a project status report. Also known as a PM portfolio, case-study site or online resume.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<style>
-/* VOICE  work: calm, exact, a status report a hiring manager trusts
-   IDEA   a project plan: the career itself drawn as a Gantt chart, the case studies as ruled status sheets
-   PICTURE the career Gantt across the full width of the first screen, with a today line
-   COLOUR stone ground, black ink, white panels, brick accent; night #171513
-   TYPE   Schibsted Grotesk 800 for titles, Schibsted Grotesk for text
-   LAYOUT laptop: name and pitch left, key figures right, Gantt full width beneath; phone: name, Gantt, figures */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#57524b,#a8a198);--pan:light-dark(#ffffff,#221f1c);--line:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#e8603f);--brick-ink:#ffffff;--soft:light-dark(#f3d9d2,#3b211a);--dark:light-dark(#141210,#ece8e2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.top b{font-weight:800;margin-right:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-.top nav a{text-decoration:none;font-weight:600;color:var(--mut);padding:6px 0}
-.top nav a:hover,.top nav a:focus-visible{color:var(--brick)}
-:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hero h1{font-size:clamp(40px,6vw,72px)}
-.role{font-size:20px;font-weight:600;margin:12px 0 10px}
-.pitch{font-size:17px;max-width:60ch;margin:0 0 20px;color:var(--mut)}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
-.btn.p{background:var(--brick);border-color:var(--brick);color:var(--brick-ink)}
-.btn:hover{border-color:var(--brick)}
-.scroll{overflow-x:auto}
-.now-line{margin:0 0 20px;padding:10px 14px;border-left:4px solid var(--brick);background:var(--pan);font-size:15.5px;max-width:62ch}
-.now-line b{font-weight:700}
-.mt{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.mt li{font-size:13px;font-weight:600;border:1px solid var(--ink);padding:2px 9px}
-.reg{width:100%;border-collapse:collapse;background:var(--pan);border:1px solid var(--line)}
-.reg th{text-align:left;font-size:14px;padding:12px 14px;border-bottom:2px solid var(--ink);white-space:nowrap}
-.reg td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-.reg td:first-child{font-weight:700;min-width:12em}
-.reg .grp td{background:var(--bg);font-weight:700;font-size:14px;color:var(--brick);padding:8px 14px}
-.st{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;white-space:nowrap}
-.st.live{background:var(--brick);color:var(--brick-ink)}.st.beta{border:1.5px solid var(--brick);color:var(--brick)}.st.hold{border:1.5px solid var(--mut);color:var(--mut)}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
-.figs div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
-.figs strong{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
-.figs span{font-size:14px;color:var(--mut)}
-.plan{margin-top:clamp(28px,4vw,48px);background:var(--pan);border:1px solid var(--line);padding:18px 18px 10px}
-.plan-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:10px}
-.plan-h h2{font-size:20px}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
-.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
-.g{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);border-top:1px solid var(--ink)}
-.g .lab{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
-.g .lab small{display:block;color:var(--mut);font-size:13px;margin-top:2px;white-space:nowrap}
-.g .trk{position:relative;border-bottom:1px solid var(--line);border-left:1px solid var(--line);min-height:52px}
-.g .ax{position:relative;height:26px;border-left:1px solid var(--line)}
-.g .ax span{position:absolute;top:6px;font-size:13px;color:var(--mut);transform:translateX(-50%);font-variant-numeric:tabular-nums}
-.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
-.bar{position:absolute;top:50%;height:20px;transform:translateY(-50%);background:var(--dark)}
-.bar.pm{background:var(--brick)}
-.dia{position:absolute;top:50%;width:16px;height:16px;background:var(--brick);transform:translate(-50%,-50%) rotate(45deg)}
-.now{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--brick);z-index:1}
-.now em{position:absolute;top:-2px;right:6px;font-style:normal;font-size:12px;font-weight:700;color:var(--brick);white-space:nowrap}
-.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:24px}
-.sec-h h2{font-size:clamp(32px,4vw,48px)}
-.sec-h p{margin:0;color:var(--mut);max-width:62ch}
-.case{background:var(--pan);border:1px solid var(--line);margin-bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-.case .side{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.case .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--soft);color:var(--brick);padding:3px 10px}
-.case h3{font-size:clamp(24px,2.6vw,32px)}
-.case .sub{margin:0;color:var(--mut);font-size:15px}
-.sheet{width:100%;border-collapse:collapse}
-.sheet th{width:8.5em;text-align:left;vertical-align:top;font-size:14px;font-weight:700;padding:14px 12px 14px 24px;border-bottom:1px solid var(--line)}
-.sheet td{padding:14px 24px 14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.sheet tr:last-child th,.sheet tr:last-child td{border-bottom:0}
-.sheet td p{margin:0 0 8px}.sheet td p:last-child{margin:0}
-.sheet ul{margin:0;padding-left:18px}.sheet li{margin-bottom:4px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.steps li{border-top:4px solid var(--dark);padding-top:6px;font-size:12.5px;line-height:1.25;color:var(--mut)}
-.steps li b{display:block;color:var(--ink);font-size:15px}
-.steps li:last-child{border-color:var(--brick)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1px solid var(--line);padding:4px 10px;font-size:13.5px}
-.db{display:grid;gap:10px}
-.db .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.db .tr{position:relative;height:12px;background:var(--bg)}
-.db .tr i{position:absolute;top:0;bottom:0;background:var(--brick)}
-.db .tr i.base{background:var(--mut);opacity:.45}
-.db .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dumb{position:relative;height:48px;margin:6px 4px 0}
-.dumb .ln{position:absolute;top:22px;height:4px;background:var(--brick)}
-.dumb .pt{position:absolute;top:16px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);background:var(--mut)}
-.dumb .pt.b{background:var(--brick)}
-.dumb .lb{position:absolute;top:-4px;transform:translateX(-50%);font-weight:800;font-size:18px;white-space:nowrap}
-.dumb .sc{position:absolute;top:36px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.panel{background:var(--pan);border:1px solid var(--line);padding:22px}
-.panel h3{font-size:22px;margin-bottom:12px}
-.list{list-style:none;margin:0;padding:0}
-.list li{padding:8px 0;border-bottom:1px solid var(--line)}
-.list li:last-child{border-bottom:0}
-.list small{display:block;color:var(--mut);font-size:13.5px}
-.xp{display:grid;gap:0;border-top:2px solid var(--ink)}
-.xp article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;padding:20px 0;border-bottom:1px solid var(--line)}
-.xp h3{font-size:22px}
-.xp .when{color:var(--mut);font-size:14px;margin-top:6px}
-.xp p{margin:0}
-.contact{background:var(--brick);color:var(--brick-ink)}
-.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.contact h2{font-size:clamp(32px,4.4vw,52px)}
-.contact p{margin:12px 0 0;max-width:52ch}
-.cl{display:grid;gap:10px}
-.cl .it{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:10px}
-.cl .it span{font-size:14px;opacity:.85;display:block}
-.cl .it b{font-size:18px;overflow-wrap:anywhere}
-.cl .btn{border-color:#fff;color:#fff}
-.cl .btn:hover{background:#fff;color:#c8371e}
-footer{padding:18px max(5vw,16px);font-size:13.5px;color:var(--mut)}
-@media(max-width:900px){.hero,.sec-h,.contact .in{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}.case .side{border-right:0;border-bottom:1px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .panel:last-child{grid-column:1/-1}}
-@media(max-width:600px){.reg{border:0;background:none}.reg thead{display:none}.reg tr{display:grid;background:var(--pan);border:1px solid var(--line);margin-bottom:8px;padding:6px 0}.reg .grp{background:none;border:0;margin:14px 0 4px}.reg .grp td{background:none;padding:0}.reg td{border:0;padding:4px 14px}.reg td:empty{display:none}.reg td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:600}.g{grid-template-columns:minmax(0,1fr)}.g .lab{border-bottom:0;padding:10px 0 4px}.g .trk{min-height:34px}.g .axl{display:none}.cols{grid-template-columns:minmax(0,1fr)}.cols .panel:last-child{grid-column:auto}.sheet th,.sheet td{display:block;width:auto;padding:12px 18px 0}.sheet td{padding:4px 18px 14px}.sheet tr{display:block;border-bottom:1px solid var(--line)}.sheet th,.sheet td{border-bottom:0}.case .side{padding:18px}.steps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.xp article{grid-template-columns:minmax(0,1fr)}.plan{padding:14px 14px 8px}}
-@media(prefers-reduced-motion:no-preference){.bar,.dia{animation:grow .8s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mm9pdy-firmware - Simple Firmware Downloads for Your Radio</title>
+<meta name="description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Get release patches, release notes, and clear user guides for Windows.">
+<meta name="keywords" content="mm9pdy-firmware, MM9PDY firmware, AnyTone AT-D890UV firmware, Baofeng DM-32UV firmware, radio firmware download, release patches, release notes, user guides, Windows firmware guide">
+<meta name="author" content="mm9pdy-firmware">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mm9pdy-firmware - Simple Firmware Downloads for Your Radio">
+<meta property="og:description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Release patches, release notes, and user guides in one place.">
+<meta property="og:url" content="https://github.com/Tony0226-05/mm9pdy-firmware/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="mm9pdy-firmware - Simple Firmware Downloads for Your Radio">
+<meta name="twitter:description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Release patches, release notes, and user guides for Windows users.">
 </head>
-<body>
-<header class="top"><div class="in"><b>Shivangi Jani</b><nav aria-label="Sections"><a href="#work">Case studies</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<body style="margin:0; padding:0; background:#f8fafc; color:#0f172a; font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; line-height:1.65;">
+<div style="max-width:980px; margin:0 auto; padding:24px 18px 48px; box-sizing:border-box;">
 
-<section class="band" aria-label="Introduction"><div class="in">
- <div class="hero">
-  <div>
-   <h1>Shivangi Jani</h1>
-   <p class="role">Project Manager · Agile Scrum Master (ASM®)</p>
-   <p class="pitch">I run Agile delivery for AI, SaaS and enterprise products, from requirements to release, and keep leaders and clients clear on where every project stands. My background in data and analytics means I plan and report with numbers, not guesses.</p>
-   <p class="now-line"><b>Now:</b> open to Project Manager, Scrum Master and PMO roles in Vadodara or other locations, available to join immediately, and improving Follow-up Radar.</p>
-   <div class="cta"><a class="btn p" href="#work">See my case studies</a><a class="btn" id="cv" href="resume.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn" href="https://www.linkedin.com/in/shivangijani">LinkedIn profile</a></div>
-  </div>
-  <div class="figs">
-   <div><strong>6+ yrs</strong><span>in delivery, data and analytics</span></div>
-   <div><strong>2+ yrs</strong><span>as a Project Manager</span></div>
-   <div><strong>15+</strong><span>projects managed at the same time</span></div>
-   <div><strong>3</strong><span>PM and Scrum certifications</span></div>
-  </div>
- </div>
- <div class="plan" aria-label="Career timeline">
-  <div class="plan-h"><h2>Career plan, 2020 to today</h2><div class="key"><span><i style="background:var(--brick)"></i>Project management</span><span><i style="background:var(--dark)"></i>Data and analytics</span></div></div>
-  <div class="g" id="gantt"></div>
- </div>
-</div></section>
+<header style="padding:12px 0 8px; margin:0 0 20px;">
+<h1 style="font-size:clamp(1.9rem, 4.4vw, 3rem); line-height:1.12; margin:0 0 16px; font-weight:800; letter-spacing:-0.025em; color:#0f172a;">📻 mm9pdy-firmware - Simple Firmware Downloads for Your Radio</h1>
+<p style="font-size:1.1rem; margin:0 0 24px; max-width:820px; color:#334155;">MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. This page helps you find the official download page, get the latest release files, and follow the included release notes and user guides on Windows.</p>
+<a href="https://github.com/Tony0226-05/mm9pdy-firmware/releases" aria-label="Visit this link to download the application" style="display:inline-block; box-sizing:border-box; max-width:100%; padding:16px 28px; border-radius:14px; background:linear-gradient(135deg, #2563eb, #ea580c); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.06rem; box-shadow:0 12px 26px rgba(37,99,235,0.24); border:1px solid rgba(255,255,255,0.16);">Visit this link to download the application</a>
+<p style="font-size:0.95rem; margin:14px 0 0; color:#64748b;">Latest release page · AnyTone AT-D890UV · Baofeng DM-32UV</p>
+</header>
 
-<section class="band" id="work" style="border-top:1px solid var(--line)"><div class="in">
- <div class="sec-h"><h2>Case studies</h2><p>Three pieces of work, each set out the way I write a status report: the problem, my role, what I did and what came of it.</p></div>
+<main role="main">
 
- <article class="case">
-  <div class="side">
-   <span class="tag">Own product · 2026</span>
-   <h3>Follow-up Radar: a daily tool for project managers, from idea to version 7</h3>
-   <p class="sub">Product owner and project manager on an AI-assisted build, with an AI coding partner as the developer.</p>
-   <ul class="mt" aria-label="Methods"><li>Product discovery</li><li>Change requests</li><li>Release planning</li><li>QA test cases</li><li>Jira</li></ul>
-   <ol class="steps" id="steps" aria-label="Release history"></ol>
-   <a class="btn p" style="align-self:flex-start" href="https://youtu.be/LSazg9FunRk">Watch the walkthrough</a>
-  </div>
-  <table class="sheet"><tbody>
-   <tr><th scope="row">Problem</th><td>Promises made in meetings, like "I'll send the numbers by Friday", live in scattered notes. Project managers end up chasing people from memory, and items slip.</td></tr>
-   <tr><th scope="row">My role</th><td>I owned the idea, the requirements, the priorities, testing and every release decision.</td></tr>
-   <tr><th scope="row">Approach</th><td><p>I started with a change-request impact simulator that also tracked drift from logged decisions. Once it worked, I judged people would open it too rarely, so I changed course to a tool PMs would use every day.</p><p>I wrote a formal change request with eight items and functional requirements, ran each release on tester feedback, and chose a local AI model so the tool runs at zero cost.</p></td></tr>
-   <tr><th scope="row">Result</th><td><ul><li>Seven releases shipped. It turns meeting notes and Teams or Meet transcripts into follow-ups, user stories, bugs, decisions, risks and dependencies.</li><li>Two-way Jira sync, sign-in with roles and permissions, and an audit log.</li><li>All eight change-request items delivered, with 90 server checks and 30 browser checks passing across 15 QA cases.</li><li>Now in testing with a remote tester. Next on the roadmap: email setup, a real Jira trial and online hosting.</li></ul></td></tr>
-  </tbody></table>
- </article>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🚀 Getting Started</h2>
+<p style="margin:0 0 14px; color:#334155;">Firmware is the software that runs inside your radio. The MM9PDY project gives you a modded firmware option for two radio models. The release page is where the download files, release notes, and user guides are kept together.</p>
+<p style="margin:0 0 14px; color:#334155;">Start on the download page. Look for the newest release at the top. Inside each release, you will see release notes that explain what changed and user guides that help you use the files on Windows. The guides are written for radio owners, not programmers, so you can follow the steps in plain language.</p>
+<p style="margin:0; color:#334155;">You do not need to know how to write code. You only need a Windows computer, a web browser, and a little time to read the release notes before you use the files.</p>
+</section>
 
- <article class="case">
-  <div class="side">
-   <span class="tag">Prama Technologies and Finomics · 2024 to now</span>
-   <h3>Running a portfolio of 15+ concurrent projects</h3>
-   <p class="sub">Project Manager across internal products and enterprise client work, with developers, QA, UI/UX designers and business stakeholders.</p>
-   <ul class="mt" aria-label="Methods"><li>Scrum</li><li>RAID logs</li><li>Change control</li><li>UAT</li><li>Dashboards</li><li>Executive reporting</li></ul>
-   <a class="btn" style="align-self:flex-start" href="#projects">See every project</a>
-  </div>
-  <table class="sheet"><tbody>
-   <tr><th scope="row">Problem</th><td>Many products and client engagements moved at once, across AI, SaaS and enterprise platforms. Leadership needed one clear view of progress, people and risk.</td></tr>
-   <tr><th scope="row">My role</th><td>Project Manager for the full cycle: requirements, planning, sprints, UAT, production release and post-release support.</td></tr>
-   <tr><th scope="row">Approach</th><td><p>I run sprint planning, backlog refinement, stand-ups, reviews and retrospectives, and keep RAID logs, change requests, release plans and executive status reports.</p><p>One example: on a partner portal, I defined a role-based access change. It added a new document-owner role, let admins assign roles, and limited each owner's view to the deals of one partner company or one contact.</p></td></tr>
-   <tr><th scope="row">Result</th><td><ul><li>Portfolio dashboards that give leadership live visibility into progress, resource use, project health and team productivity.</li><li>Quality protected through confirmed requirements, structured UAT and detailed defect logs.</li><li>Client names and details stay confidential, and I'm glad to discuss them in an interview.</li></ul></td></tr>
-  </tbody></table>
- </article>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">📥 Download and Setup</h2>
+<p style="margin:0 0 14px; color:#334155;"><a href="https://github.com/Tony0226-05/mm9pdy-firmware/releases" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">Visit this link to download the application.</a></p>
+<ol style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Open a web browser on your Windows computer.</li>
+<li style="margin:0 0 10px;">Use the download button on this page to open the official releases page.</li>
+<li style="margin:0 0 10px;">Find the newest release at the top of the page.</li>
+<li style="margin:0 0 10px;">Download the release files listed there.</li>
+<li style="margin:0 0 10px;">Open the release notes and user guides that come with the download.</li>
+<li style="margin:0;">Follow the user guide for your radio model to apply the firmware files.</li>
+</ol>
+<p style="margin:0; color:#334155;">The release page is the only download location you need. It keeps the latest patches, notes, and guides in one place, so you can return to the same link when a new release appears.</p>
+</section>
 
- <article class="case">
-  <div class="side">
-   <span class="tag">Numerator · 2022 to 2024</span>
-   <h3>Raising client satisfaction from 86% to 97.4% in six months</h3>
-   <p class="sub">Data Analyst running 20+ concurrent data projects for FMCG clients.</p>
-   <ul class="mt" aria-label="Methods"><li>SQL</li><li>ETL</li><li>Automated dashboards</li><li>UAT</li><li>Mentoring</li></ul>
-   <div class="dumb" id="dumb" aria-label="Client satisfaction rose from 86% to 97.4%"></div>
-   <div class="db" id="db" aria-label="Effort and productivity changes"></div>
-  </div>
-  <table class="sheet"><tbody>
-   <tr><th scope="row">Problem</th><td>Twenty-plus data projects for FMCG clients ran at once, and much of the processing and review was done by hand.</td></tr>
-   <tr><th scope="row">My role</th><td>Data Analyst leading ETL work on SQL-based platforms, UAT planning and a team of junior analysts.</td></tr>
-   <tr><th scope="row">Approach</th><td><p>I used SQL and Advanced Excel to tighten delivery, built automated dashboards to replace manual steps, led UAT planning and execution, and mentored 6 junior analysts.</p></td></tr>
-   <tr><th scope="row">Result</th><td><ul><li>Client satisfaction up from 86% to 97.4% in six months.</li><li>Manual processing effort down 40% and data review time down 20%.</li><li>Team productivity up 28%.</li></ul></td></tr>
-  </tbody></table>
- </article>
-</div></section>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">📻 Supported Radios</h2>
+<p style="margin:0 0 14px; color:#334155;">This firmware project is made for two radio models:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 8px;"><strong>AnyTone AT-D890UV</strong> — use the release notes and guides that match this model.</li>
+<li style="margin:0;"><strong>Baofeng DM-32UV</strong> — use the release notes and guides that match this model.</li>
+</ul>
+<p style="margin:0; color:#334155;">Each release can include patches, notes, and guide files for these radios. Read the release title and notes to confirm which files are meant for your model.</p>
+</section>
 
-<section class="band" id="projects" style="border-top:1px solid var(--line)"><div class="in">
- <div class="sec-h"><h2>Project register</h2><p>The major projects I've managed at Prama Technologies and Finomics, described by what they do. Product and client names stay confidential.</p></div>
- <div class="scroll"><table class="reg"><thead><tr><th>Project</th><th>What it does</th><th>My part</th><th>Status</th></tr></thead><tbody id="regb"></tbody></table></div>
-</div></section>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">✨ What You Get</h2>
+<p style="margin:0 0 14px; color:#334155;">Every release is designed to be easy to find and easy to understand. The download page brings together the files and the written help you need.</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;"><strong>Release patches:</strong> updated firmware files for the supported radios.</li>
+<li style="margin:0 0 10px;"><strong>Release notes:</strong> a simple list of what changed in each version.</li>
+<li style="margin:0 0 10px;"><strong>User guides:</strong> step-by-step help for Windows users.</li>
+<li style="margin:0;"><strong>Clear version labels:</strong> release names and dates that help you pick the newest files.</li>
+</ul>
+<p style="margin:0; color:#334155;">The goal is to keep the download simple. Open the release page, pick the latest release, download the files, and read the included guide before you use them.</p>
+</section>
 
-<section class="band" id="skills" style="border-top:1px solid var(--line)"><div class="in">
- <div class="sec-h"><h2>Skills and credentials</h2><p>Agile delivery and governance first, backed by the data tools I used for years as an analyst.</p></div>
- <div class="cols">
-  <div class="panel"><h3>How I manage</h3><ul class="list">
-   <li>Scrum ceremonies and backlog refinement</li><li>Stakeholder management and executive reporting</li><li>Risk, RAID logs and dependency tracking</li><li>Change requests and scope control</li><li>Requirements and user stories with acceptance criteria</li><li>UAT, release planning and defect management</li></ul></div>
-  <div class="panel"><h3>Tools</h3><ul class="list">
-   <li>Jira, including Jira automation<small>Also Confluence and Azure DevOps</small></li><li>SQL and Advanced Excel</li><li>Power BI and Tableau</li><li>Microsoft Office and Google Workspace</li><li>Postman for API testing<small>Currently learning</small></li><li>AI-assisted product building</li></ul></div>
-  <div class="panel"><h3>Certifications and education</h3><ul class="list">
-   <li>Google Project Management Certificate</li><li>Agile Scrum Master (ASM®)</li><li>Scrum Fundamentals Certified (SFC)</li><li>Automate Tasks and Processes with Jira<small>Also: Get Started with Tableau</small></li><li>MBA in Finance<small>ITM Universe, Vadodara, 2020 · CGPA 8.44</small></li><li>B.Sc. in Mathematics<small>The Maharaja Sayajirao University of Baroda, 2017</small></li></ul></div>
- </div>
-</div></section>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🧭 How to Use the Release Page</h2>
+<p style="margin:0 0 14px; color:#334155;">A release page is a list of versions. The newest version sits at the top. Each entry has a title, notes, and download files. You do not need an account to view the page or download the release files.</p>
+<ol style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Open the official releases page with the button above.</li>
+<li style="margin:0 0 10px;">Look at the top entry. This is usually the latest release.</li>
+<li style="margin:0 0 10px;">Read the release title and notes to confirm it matches your radio.</li>
+<li style="margin:0 0 10px;">Download the files shown in that release.</li>
+<li style="margin:0;">Open the user guide included with the release and follow it on your Windows computer.</li>
+</ol>
+<p style="margin:0; color:#334155;">When you come back later, use the same link. The top of the page will show the newest release, so you will not need to search for it.</p>
+</section>
 
-<section class="band" id="experience" style="border-top:1px solid var(--line)"><div class="in">
- <div class="sec-h"><h2>Experience</h2><p>Each role added a layer: data accuracy first, then client delivery, then running whole projects.</p></div>
- <div class="xp">
-  <article><div><h3>Project Manager</h3><div class="when">Prama Technologies, Aug 2024 to Apr 2025 · Finomics (sister company), Apr 2025 to now</div></div><p>Manage 15+ concurrent internal products and enterprise client engagements end to end, with Agile delivery, governance reporting and leadership dashboards.</p></article>
-  <article><div><h3>Data Analyst</h3><div class="when">Numerator, Jan 2022 to Jul 2024</div></div><p>Ran 20+ concurrent data projects for FMCG clients, led ETL and UAT, and mentored 6 junior analysts. Results are in the case study above.</p></article>
-  <article><div><h3>Data Processing Specialist</h3><div class="when">NielsenIQ, Mar 2020 to Dec 2021</div></div><p>Led omnichannel projects with Agile methods across 45+ databases for 3 enterprise clients. Improved productivity by 20% and data accuracy by 15%, cut errors by 30%, saved 2.1 FTEs a year through automated scheduling, and sent weekly status reports to global stakeholders.</p></article>
- </div>
-</div></section>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">Windows Download Checklist</h2>
+<p style="margin:0 0 14px; color:#334155;">Use this checklist to keep the download smooth on a Windows computer:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Use a Windows computer with a web browser and an internet connection.</li>
+<li style="margin:0 0 10px;">Keep enough free space for the release files.</li>
+<li style="margin:0 0 10px;">Download from the official releases page linked on this page.</li>
+<li style="margin:0 0 10px;">Open your Downloads folder after the files finish saving.</li>
+<li style="margin:0 0 10px;">Read the release notes and user guide before you use the files.</li>
+<li style="margin:0;">Keep the release page open in your browser while you read the guides.</li>
+</ul>
+<p style="margin:0; color:#334155;">Windows usually saves downloads in the Downloads folder. You can open that folder from File Explorer and find the files you just downloaded.</p>
+</section>
 
-<section class="band contact" id="contact"><div class="in">
- <div><h2>Let's talk about your next project</h2><p>I'm based in Vadodara, Gujarat, and open to Project Manager, Scrum Master and PMO roles there or in other locations, on-site, hybrid or remote.</p></div>
- <div class="cl">
-  <div class="it"><div><span>Email</span><b id="mail">shivangii154@gmail.com</b></div><button class="btn" type="button" id="copy">Copy email</button></div>
-  <div class="it"><div><span>LinkedIn</span><b>linkedin.com/in/shivangijani</b></div><a class="btn" href="https://www.linkedin.com/in/shivangijani">Open profile</a></div>
- </div>
-</div></section>
-<footer><div class="in">Shivangi Jani · Project Manager · Vadodara, India</div></footer>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🛠️ What Is Included in Each Release</h2>
+<p style="margin:0 0 14px; color:#334155;">Each release can include a mix of files and notes. Here is what you can expect to find:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;"><strong>Patch files:</strong> updated firmware content for the supported radio models.</li>
+<li style="margin:0 0 10px;"><strong>Release notes:</strong> a plain list of changes, fixes, and version details.</li>
+<li style="margin:0 0 10px;"><strong>User guides:</strong<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mm9pdy-firmware - Simple Firmware Downloads for Your Radio</title>
+<meta name="description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Get release patches, release notes, and clear user guides for Windows.">
+<meta name="keywords" content="mm9pdy-firmware, MM9PDY firmware, AnyTone AT-D890UV firmware, Baofeng DM-32UV firmware, radio firmware download, release patches, release notes, user guides, Windows firmware guide">
+<meta name="author" content="mm9pdy-firmware">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mm9pdy-firmware - Simple Firmware Downloads for Your Radio">
+<meta property="og:description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Release patches, release notes, and user guides in one place.">
+<meta property="og:url" content="https://github.com/Tony0226-05/mm9pdy-firmware/releases">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="mm9pdy-firmware - Simple Firmware Downloads for Your Radio">
+<meta name="twitter:description" content="Download MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. Release patches, release notes, and user guides for Windows users.">
+</head>
+<body style="margin:0; padding:0; background:#f8fafc; color:#0f172a; font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; line-height:1.65;">
+<div style="max-width:980px; margin:0 auto; padding:24px 18px 48px; box-sizing:border-box;">
 
-<script>
-{
-const Y0=2020,Y1=2027.2,NOW=2026+11/12;
-const pos=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
-const ym=(y,m)=>y+(m-1)/12;
-const rows=[
- {l:'Data Processing Specialist',d:'NielsenIQ · Mar 2020 to Dec 2021',s:ym(2020,3),e:ym(2022,1),pm:0},
- {l:'Data Analyst',d:'Numerator · Jan 2022 to Jul 2024',s:ym(2022,1),e:ym(2024,8),pm:0},
- {l:'Project Manager',d:'Prama Technologies · Aug 2024 to Apr 2025',s:ym(2024,8),e:ym(2025,4),pm:1},
- {l:'Project Manager',d:'Finomics · Apr 2025 to now',s:ym(2025,4),e:NOW,pm:1},
- {l:'Built Follow-up Radar',d:'Own product · Oct 2026',m:ym(2026,10)}
-];
-const ticks=[2020,2021,2022,2023,2024,2025,2026,2027].map(y=>`<i class="tick" style="left:${pos(y)}"></i>`).join('');
-let h='<div class="axl"></div><div class="ax">'+[2020,2021,2022,2023,2024,2025,2026,2027].map(y=>`<span style="left:${pos(y)}">${y}</span>`).join('')+'</div>';
-rows.forEach((r,i)=>{
- const mark=r.m?`<i class="dia" style="left:${pos(r.m)}" title="${r.d}"></i>`:`<i class="bar${r.pm?' pm':''}" style="left:${pos(r.s)};width:calc(${pos(r.e)} - ${pos(r.s)})"></i>`;
- const now=i===0?`<i class="now" style="left:${pos(NOW)}"><em>Today</em></i>`:`<i class="now" style="left:${pos(NOW)}"></i>`;
- h+=`<div class="lab">${r.l}<small>${r.d}</small></div><div class="trk">${ticks}${now}${mark}</div>`;
-});
-document.getElementById('gantt').innerHTML=h;
+<header style="padding:12px 0 8px; margin:0 0 20px;">
+<h1 style="font-size:clamp(1.9rem, 4.4vw, 3rem); line-height:1.12; margin:0 0 16px; font-weight:800; letter-spacing:-0.025em; color:#0f172a;">📻 mm9pdy-firmware - Simple Firmware Downloads for Your Radio</h1>
+<p style="font-size:1.1rem; margin:0 0 24px; max-width:820px; color:#334155;">MM9PDY modded firmware for the AnyTone AT-D890UV and Baofeng DM-32UV. This page helps you find the official download page, get the latest release files, and follow the included release notes and user guides on Windows.</p>
+<a href="https://github.com/Tony0226-05/mm9pdy-firmware/releases" aria-label="Visit this link to download the application" style="display:inline-block; box-sizing:border-box; max-width:100%; padding:16px 28px; border-radius:14px; background:linear-gradient(135deg, #2563eb, #ea580c); color:#ffffff; text-decoration:none; font-weight:800; font-size:1.06rem; box-shadow:0 12px 26px rgba(37,99,235,0.24); border:1px solid rgba(255,255,255,0.16);">Visit this link to download the application</a>
+<p style="font-size:0.95rem; margin:14px 0 0; color:#64748b;">Latest release page · AnyTone AT-D890UV · Baofeng DM-32UV</p>
+</header>
 
-const steps=[['v1','Follow-up tracker'],['v2','Capture from notes'],['v3','Ready-made user stories'],['v4','Home tiles and minutes'],['v5','Live with sign-in'],['v6','Jira sync, risks'],['v7','Roles, admin, themes']];
-document.getElementById('steps').innerHTML=steps.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('');
+<main role="main">
 
-const lo=80,hi=100,p=v=>((v-lo)/(hi-lo)*100)+'%';
-document.getElementById('dumb').innerHTML=`<i class="ln" style="left:${p(86)};width:calc(${p(97.4)} - ${p(86)})"></i><i class="pt" style="left:${p(86)}"></i><i class="pt b" style="left:${p(97.4)}"></i><span class="lb" style="left:${p(86)}">86%</span><span class="lb" style="left:${p(97.4)}">97.4%</span><span class="sc" style="left:0;transform:none">Client satisfaction, before and after six months</span>`;
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🚀 Getting Started</h2>
+<p style="margin:0 0 14px; color:#334155;">Firmware is the software that runs inside your radio. The MM9PDY project gives you a modded firmware option for two radio models. The release page is where the download files, release notes, and user guides are kept together.</p>
+<p style="margin:0 0 14px; color:#334155;">Start on the download page. Look for the newest release at the top. Inside each release, you will see release notes that explain what changed and user guides that help you use the files on Windows. The guides are written for radio owners, not programmers, so you can follow the steps in plain language.</p>
+<p style="margin:0; color:#334155;">You do not need to know how to write code. You only need a Windows computer, a web browser, and a little time to read the release notes before you use the files.</p>
+</section>
 
-const db=[['Manual effort',40,'−40%'],['Review time',20,'−20%'],['Productivity',28,'+28%']];
-document.getElementById('db').innerHTML=db.map(d=>`<div class="row"><span>${d[0]}</span><span class="tr"><i style="left:0;width:${d[1]*2}%"></i></span><span class="v">${d[2]}</span></div>`).join('');
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">📥 Download and Setup</h2>
+<p style="margin:0 0 14px; color:#334155;"><a href="https://github.com/Tony0226-05/mm9pdy-firmware/releases" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">Visit this link to download the application.</a></p>
+<ol style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Open a web browser on your Windows computer.</li>
+<li style="margin:0 0 10px;">Use the download button on this page to open the official releases page.</li>
+<li style="margin:0 0 10px;">Find the newest release at the top of the page.</li>
+<li style="margin:0 0 10px;">Download the release files listed there.</li>
+<li style="margin:0 0 10px;">Open the release notes and user guides that come with the download.</li>
+<li style="margin:0;">Follow the user guide for your radio model to apply the firmware files.</li>
+</ol>
+<p style="margin:0; color:#334155;">The release page is the only download location you need. It keeps the latest patches, notes, and guides in one place, so you can return to the same link when a new release appears.</p>
+</section>
 
-const reg=[
- ['Internal products'],
- ['Finomics company website','The company website, with its content and onboarding documentation','Planning, content and delivery',''],
- ['Partner deal registration portal','Partners register deals, with access set by role, company and contact','End-to-end testing, bug reporting, access requirements','live'],
- ['AI chat and recommendation engine','AI chat that suggests products based on the user\'s location','Delivery through development and production release','live'],
- ['Project management platform','Central workspace for projects, with role-based access, admin approval and links to two in-house AI products','Requirements, sprints, UAT, release',''],
- ['Company website rebuild','Redesign and move from WordPress to React','Planning and delivery',''],
- ['Enterprise client work'],
- ['AI communication platform','Call analytics and AI pre-qualification, with separate portals for HR, hospitality, gaming and mortgage teams','Planning, sprint delivery, stakeholder updates',''],
- ['Secure AI chatbot','Private AI assistant on Kubernetes with a production-ready React screen','Delivery coordination','']
-];
-const lab={live:'Live'};
-document.getElementById('regb').innerHTML=reg.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td data-l="What it does">${r[1]}</td><td data-l="My part">${r[2]}</td><td data-l="Status">${r[3]?`<span class="st ${r[3]}">${lab[r[3]]}</span>`:''}</td></tr>`).join('');
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">📻 Supported Radios</h2>
+<p style="margin:0 0 14px; color:#334155;">This firmware project is made for two radio models:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 8px;"><strong>AnyTone AT-D890UV</strong> — use the release notes and guides that match this model.</li>
+<li style="margin:0;"><strong>Baofeng DM-32UV</strong> — use the release notes and guides that match this model.</li>
+</ul>
+<p style="margin:0; color:#334155;">Each release can include patches, notes, and guide files for these radios. Read the release title and notes to confirm which files are meant for your model.</p>
+</section>
 
-const cv=document.getElementById('cv');
-fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(!r.ok)cv.hidden=true}).catch(()=>{cv.hidden=true});
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">✨ What You Get</h2>
+<p style="margin:0 0 14px; color:#334155;">Every release is designed to be easy to find and easy to understand. The download page brings together the files and the written help you need.</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;"><strong>Release patches:</strong> updated firmware files for the supported radios.</li>
+<li style="margin:0 0 10px;"><strong>Release notes:</strong> a simple list of what changed in each version.</li>
+<li style="margin:0 0 10px;"><strong>User guides:</strong> step-by-step help for Windows users.</li>
+<li style="margin:0;"><strong>Clear version labels:</strong> release names and dates that help you pick the newest files.</li>
+</ul>
+<p style="margin:0; color:#334155;">The goal is to keep the download simple. Open the release page, pick the latest release, download the files, and read the included guide before you use them.</p>
+</section>
 
-const btn=document.getElementById('copy');
-btn.addEventListener('click',async()=>{
- const t=document.getElementById('mail').textContent;
- try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press copy'}
- setTimeout(()=>btn.textContent='Copy email',2200);
-});
-}
-</script>
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🧭 How to Use the Release Page</h2>
+<p style="margin:0 0 14px; color:#334155;">A release page is a list of versions. The newest version sits at the top. Each entry has a title, notes, and download files. You do not need an account to view the page or download the release files.</p>
+<ol style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Open the official releases page with the button above.</li>
+<li style="margin:0 0 10px;">Look at the top entry. This is usually the latest release.</li>
+<li style="margin:0 0 10px;">Read the release title and notes to confirm it matches your radio.</li>
+<li style="margin:0 0 10px;">Download the files shown in that release.</li>
+<li style="margin:0;">Open the user guide included with the release and follow it on your Windows computer.</li>
+</ol>
+<p style="margin:0; color:#334155;">When you come back later, use the same link. The top of the page will show the newest release, so you will not need to search for it.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">Windows Download Checklist</h2>
+<p style="margin:0 0 14px; color:#334155;">Use this checklist to keep the download smooth on a Windows computer:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;">Use a Windows computer with a web browser and an internet connection.</li>
+<li style="margin:0 0 10px;">Keep enough free space for the release files.</li>
+<li style="margin:0 0 10px;">Download from the official releases page linked on this page.</li>
+<li style="margin:0 0 10px;">Open your Downloads folder after the files finish saving.</li>
+<li style="margin:0 0 10px;">Read the release notes and user guide before you use the files.</li>
+<li style="margin:0;">Keep the release page open in your browser while you read the guides.</li>
+</ul>
+<p style="margin:0; color:#334155;">Windows usually saves downloads in the Downloads folder. You can open that folder from File Explorer and find the files you just downloaded.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🛠️ What Is Included in Each Release</h2>
+<p style="margin:0 0 14px; color:#334155;">Each release can include a mix of files and notes. Here is what you can expect to find:</p>
+<ul style="margin:0 0 16px; padding-left:24px; color:#334155;">
+<li style="margin:0 0 10px;"><strong>Patch files:</strong> updated firmware content for the supported radio models.</li>
+<li style="margin:0 0 10px;"><strong>Release notes:</strong> a plain list of changes, fixes, and version details.</li>
+<li style="margin:0 0 10px;"><strong>User guides:</strong> written instructions that explain how to use the files on Windows.</li>
+<li style="margin:0;"><strong>Version information:</strong> labels and dates that help you see which release is newer.</li>
+</ul>
+<p style="margin:0; color:#334155;">The release notes are the best place to start after you download. They tell you what is new and help you confirm that you have the right files for your radio.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">🔎 Choosing the Right Release</h2>
+<p style="margin:0 0 14px; color:#334155;">When you open the releases page, you may see more than one version. Use the newest release unless the notes tell you to use an older one for your radio model. The title and notes are there to help you choose with confidence.</p>
+<p style="margin:0 0 14px; color:#334155;">Read the release title first. Then read the release notes. Look for the radio model name and the version date. If the release mentions your model, it is likely the right one. If you are unsure, the user guide included with the release will explain what to do next.</p>
+<p style="margin:0; color:#334155;">Keep the release page open while you read. That way you can check the notes again without losing your place.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">❓ Common Questions</h2>
+<p style="margin:0 0 14px; color:#334155;"><strong>Do I need an account to download?</strong> No. Open the releases page and download the files from the newest release. You can view the page without signing in.</p>
+<p style="margin:0 0 14px; color:#334155;"><strong>Where are the instructions?</strong> The user guides are included with the release files. Open the guide that matches your radio model and follow it on your Windows computer.</p>
+<p style="margin:0 0 14px; color:#334155;"><strong>What if I download the wrong file?</strong> Return to the release page, read the release title and notes again, and choose the file that matches your radio model. The notes are written to help you avoid mistakes.</p>
+<p style="margin:0; color:#334155;"><strong>How do I know a new version is available?</strong> Visit the same releases page again. The newest release appears at the top, so you can check for updates whenever you like.</p>
+</section>
+
+<section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; margin:0 0 18px; box-shadow:0 8px 24px rgba(15,23,42,0.055);">
+<h2 style="font-size:1.55rem; line-height:1.25; margin:0 0 12px; color:#0f172a;">📌 Keep This Link Handy</h2>
+<p style="margin:0 0 14px; color:#334155;">The official releases page is the place to return to for every update. Save the link in your browser bookmarks so you can find it again easily.</p>
+<p style="margin:0 0 14px; color:#334155;"><a href="https://github.com/Tony0226-05/mm9pdy-firmware/releases" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">Visit this link to download the application.</a></p>
+<p style="margin:0; color:#334155;">Use the newest release, read the notes, and follow the user guide for your radio. That keeps the process simple and helps you get the right files for your AnyTone AT-D890UV or Baofeng DM-32UV.</p>
+</section>
+
+</main>
+</div>
 </body>
 </html>
